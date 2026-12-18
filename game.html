@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Trivia App</title>
+    <style>
+        :root {
+            --cougar-blue: #002e5d;
+            --royal-blue: #0062b8;
+            --pale-blue: #edf5fb;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--white);
+            font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--cougar-blue);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: var(--cougar-blue);
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--pale-blue);
+            width: 70%;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid var(--cougar-blue);
+        }
+
+        button {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: var(--cougar-blue);
+        }
+
+        .answer-btn {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+        }
+
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        a {
+            color: var(--royal-blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: var(--cougar-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Cougar Band Trivia</h1>
+        <p>Test your Cougar Marching Band knowledge!</p>
+    </div>
+
+    <div class="container">
+        <h2 id="question">Press Start to Begin</h2>
+
+        <div id="answers"></div>
+
+        <button onclick="startQuiz()">Start Quiz</button>
+        <button onclick="nextQuestion()">Next Question</button>
+
+        <p id="result"></p>
+
+        <p>Score: <span id="score">0</span></p>
+
+        <p><a href="scratch.html">Back to Scratch Page</a></p>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Which section is objectively the best?",
+                answers: ["Trumpet", "Piccolo", "Tuba", "Trombone"],
+                correct: "Tuba"
+            },
+            {
+                question: "Who has been the director of the Cougar Marching Band for the last 20 years?",
+                answers: ["Kevin Young", "Lavell Edwards", "Kalani Sitake", "Fred McInnis"],
+                correct: "Fred McInnis"
+            },
+            {
+                question: "Which section does the trombone belong to?",
+                answers: ["Woodwind", "Percussion", "Brass", "String"],
+                correct: "Brass"
+            },
+            {
+                question: "What is objectively the best stand tune?",
+                answers: ["Hey Baby", "Golden", "Kung-fu Fighting", "Freebird"],
+                correct: "Hey Baby"
+            },
+            {
+                question: "What is an important role of a section leader?",
+                answers: ["Selling tickets", "Leading and helping their section", "Being the GOAT like Dambiel", "Driving the bus"],
+                correct: "Being the GOAT like Dambiel"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById("score").textContent = score;
+            document.getElementById("result").textContent = "";
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById("question").textContent = q.question;
+
+            const answersDiv = document.getElementById("answers");
+            answersDiv.innerHTML = "";
+
+            for (let i = 0; i < q.answers.length; i++) {
+                let button = document.createElement("button");
+                button.textContent = q.answers[i];
+                button.className = "answer-btn";
+                button.onclick = function() {
+                    checkAnswer(q.answers[i]);
+                };
+                answersDiv.appendChild(button);
+            }
+        }
+
+        function checkAnswer(answer) {
+            const correctAnswer = questions[currentQuestion].correct;
+
+            if (answer === correctAnswer) {
+                document.getElementById("result").textContent = "Correct!";
+                score++;
+                document.getElementById("score").textContent = score;
+            } else {
+                document.getElementById("result").textContent = "Incorrect. The correct answer was " + correctAnswer + ".";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                document.getElementById("result").textContent = "";
+                showQuestion();
+            } else {
+                document.getElementById("question").textContent = "Quiz Finished!";
+                document.getElementById("answers").innerHTML = "";
+                document.getElementById("result").textContent = "Your final score is " + score + " out of " + questions.length + ".";
+            }
+        }
+    </script>
+
+</body>
+</html>
